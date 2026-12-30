@@ -1,0 +1,18 @@
+{
+  "name": "Rekonos",
+  "name_zh_CN": "智籍AI",
+  "former_name": "FDELINK",
+  "renamed": "2026-12",
+  "category": "Enterprise AI workforce management",
+  "category_zh_CN": "企业 AI 劳动力管理平台",
+  "publisher_type": "Product team",
+  "website": "https://rekonos.com/",
+  "app": "https://rekonos.ai/",
+  "marketplace": "https://hub.rekonos.com/",
+  "documentation": {
+    "en": "https://rekonos.com/answers/what-is-rekonos/",
+    "zh_CN": "https://rekonos.com/zh/answers/what-is-fdelink/"
+  },
+  "repository": "https://github.com/aigclink/rekonos",
+  "scope": "Public documentation, synthetic examples and standalone evaluation tools"
+}

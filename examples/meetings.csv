@@ -1,0 +1,13 @@
+task,attempt,status,extra_usage,review_minutes
+M01,1,accepted,2,5
+M02,1,accepted,2,5
+M03,1,accepted,2,5
+M04,1,rejected,2,5
+M04,2,accepted,2,5
+M05,1,accepted,2,5
+M06,1,accepted,2,5
+M07,1,accepted,2,5
+M08,1,rejected,2,5
+M08,2,accepted,2,5
+M09,1,rejected,2,5
+M10,1,pending,2,5
