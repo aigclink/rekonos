@@ -6,6 +6,22 @@
 
 We maintain this public repository on the Rekonos team. It contains a small offline calculator, synthetic data and a handover exercise. The product implementation is private. You can try both exercises without a Rekonos account.
 
+## Download
+
+| System | Installer |
+| --- | --- |
+| macOS | [Apple silicon](https://github.com/aigclink/rekonos/releases/latest/download/Rekonos-mac-arm64.dmg) · [Intel](https://github.com/aigclink/rekonos/releases/latest/download/Rekonos-mac-x64.dmg) |
+| Windows | [x64](https://github.com/aigclink/rekonos/releases/latest/download/Rekonos-windows-x64.exe) |
+| Linux x64 | [AppImage](https://github.com/aigclink/rekonos/releases/latest/download/Rekonos-linux-x64.AppImage) · [deb](https://github.com/aigclink/rekonos/releases/latest/download/Rekonos-linux-x64.deb) |
+| Linux ARM64 | [AppImage](https://github.com/aigclink/rekonos/releases/latest/download/Rekonos-linux-arm64.AppImage) · [deb](https://github.com/aigclink/rekonos/releases/latest/download/Rekonos-linux-arm64.deb) |
+| HarmonyOS PC | [ARM64](https://github.com/aigclink/rekonos/releases/latest/download/Rekonos-harmonyos-arm64.zip) |
+
+These links always point to the latest version. [Versions and checksums](https://github.com/aigclink/rekonos/releases). The desktop app needs a Rekonos account.
+
+- Windows may show "Windows protected your PC". Choose More info, then Run anyway.
+- On Linux, make the AppImage executable before opening it. If it reports that FUSE is missing, use the deb.
+- On HarmonyOS, extract the zip, then double-click the .app file inside. Update the system first. We have installed it on 7.0.0.130; 7.0.0.115 is too old. The HarmonyOS app does not update itself, so download it again for new versions.
+
 ## What does an accepted task cost?
 
 Ten meetings produced twelve attempts. Eight sets of notes passed review. What did each accepted set cost?

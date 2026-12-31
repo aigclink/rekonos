@@ -6,6 +6,22 @@
 
 这里由智籍AI产品团队维护。仓库公开了可离线运行的成本计算工具、虚构样本和交接测试，产品本身的源码仍为私有。两项练习都可以在没有智籍AI账号的情况下完成。
 
+## 下载
+
+| 系统 | 安装包 |
+| --- | --- |
+| macOS | [Apple 芯片](https://github.com/aigclink/rekonos/releases/latest/download/Rekonos-mac-arm64.dmg) · [Intel 芯片](https://github.com/aigclink/rekonos/releases/latest/download/Rekonos-mac-x64.dmg) |
+| Windows | [x64](https://github.com/aigclink/rekonos/releases/latest/download/Rekonos-windows-x64.exe) |
+| Linux x64 | [AppImage](https://github.com/aigclink/rekonos/releases/latest/download/Rekonos-linux-x64.AppImage) · [deb](https://github.com/aigclink/rekonos/releases/latest/download/Rekonos-linux-x64.deb) |
+| Linux ARM64 | [AppImage](https://github.com/aigclink/rekonos/releases/latest/download/Rekonos-linux-arm64.AppImage) · [deb](https://github.com/aigclink/rekonos/releases/latest/download/Rekonos-linux-arm64.deb) |
+| 鸿蒙电脑 | [ARM64](https://github.com/aigclink/rekonos/releases/latest/download/Rekonos-harmonyos-arm64.zip) |
+
+以上链接始终指向最新版，[各版本和校验值](https://github.com/aigclink/rekonos/releases)在 Releases 页。使用桌面版需要智籍AI账号。
+
+- Windows 提示“已保护你的电脑”时，点“更多信息”，再点“仍要运行”。
+- Linux 的 AppImage 要先给执行权限再打开。提示缺 FUSE 时改用 deb。
+- 鸿蒙电脑下载后先解压，再双击里面的 .app 文件安装。请先升级系统：7.0.0.130 实测能装，7.0.0.115 版本过低装不上。鸿蒙版不会自动更新，出新版后需重新下载安装。
+
 ## 10 场会跑了 12 次，8 份纪要合格，平均每份多少钱？
 
 下载本仓库，在目录下用 Python 3.9 或更新版本运行。只用标准库，计算时不联网。
