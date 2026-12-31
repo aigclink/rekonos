@@ -1,0 +1,25 @@
+# Publishes new official installers to Releases. Runs every 6 hours, or on demand after a release.
+name: sync-installers
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: "What changed (shown at the top of the release)"
+        type: string
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: sync-installers
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/sync_release.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: ${{ inputs.notes }}
