@@ -4,7 +4,7 @@
 Reads the same update manifests the desktop app uses, downloads every installer,
 checks its size and checksum, then publishes them. Does nothing when up to date.
 """
-import base64, hashlib, json, os, re, subprocess, sys, tempfile, urllib.request
+import base64, hashlib, json, os, re, subprocess, sys, tempfile, urllib.request, zipfile
 from concurrent.futures import ThreadPoolExecutor
 
 BASE = "https://fdelink-desktop.oss-accelerate.aliyuncs.com/desktop/"
@@ -19,7 +19,8 @@ DESKTOP = {
     "latest-linux-arm64.yml": [("-linux-arm64.AppImage", "Rekonos-linux-arm64.AppImage", "Linux · ARM64 AppImage"),
                                ("-linux-arm64.deb", "Rekonos-linux-arm64.deb", "Linux · ARM64 deb")],
 }
-OHOS = ("Rekonos-harmonyos-arm64.app", "HarmonyOS PC / 鸿蒙电脑 · ARM64")
+# GitHub does not accept .app files as release assets, so this one is shipped inside a zip
+OHOS = ("Rekonos-harmonyos-arm64.zip", "HarmonyOS PC / 鸿蒙电脑 · ARM64")
 
 
 def text(name):
@@ -61,6 +62,14 @@ def fetch(f, folder):
     if want.hexdigest() != f["want"] or (f["size"] is not None and size != f["size"]):
         raise SystemExit(f"checksum mismatch: {f['src']}")
     print(f"verified {f['src']} ({size} bytes)", flush=True)
+    if f["name"] == OHOS[0]:
+        inner = path + ".app"
+        os.rename(path, inner)
+        with zipfile.ZipFile(path, "w", zipfile.ZIP_STORED) as z:
+            z.write(inner, "Rekonos-harmonyos-arm64.app")
+        os.remove(inner)
+        with open(path, "rb") as z:
+            sha256 = hashlib.file_digest(z, "sha256")
     return {**f, "path": path, "sha256": sha256.hexdigest()}
 
 
@@ -75,9 +84,10 @@ def body(ver, over, files, digests, notes):
     rows = "\n".join(f"| {f['label']} | [{f['name']}](https://github.com/{REPO}/releases/download/v{ver}/{f['name']}) "
                      f"| {over if f['name'] == OHOS[0] else ver} |" for f in files)
     sums = "\n".join(f"{digests[f['name']]}  {f['name']}" for f in files)
-    return (f"<!-- notes -->\n{notes}\n<!-- /notes -->\n\n| System / 系统 | Download / 下载 | Version / 版本 |\n| --- | --- | --- |\n{rows}\n\n"
-            "Same files as the official download, renamed. HarmonyOS has its own version number.  \n"
-            "与官网提供的安装包内容相同，只改了文件名。鸿蒙版使用单独的版本号。\n\n"
+    ohos = next(f["want"] for f in files if f["name"] == OHOS[0])
+    return (f"<!-- harmonyos {ohos} -->\n<!-- notes -->\n{notes}\n<!-- /notes -->\n\n| System / 系统 | Download / 下载 | Version / 版本 |\n| --- | --- | --- |\n{rows}\n\n"
+            "Same files as the official download, renamed. HarmonyOS has its own version number and comes in a zip, extract it first.  \n"
+            "与官网提供的安装包内容相同，只改了文件名。鸿蒙版使用单独的版本号，下载后先解压。\n\n"
             f"<details><summary>SHA-256</summary>\n\n```\n{sums}\n```\n</details>\n")
 
 
@@ -95,7 +105,7 @@ def main():
     m = re.search(r"<!-- notes -->\n(.*?)\n<!-- /notes -->", old["body"].replace("\r\n", "\n"), re.S) if old else None
     notes = new_notes or (m.group(1) if m else "")
     # HarmonyOS can be updated on its own, so compare its published checksum
-    todo = [f for f in files if not have.get(f["name"]) or (f["algo"] == "sha256" and have[f["name"]] != f["want"])]
+    todo = [f for f in files if not have.get(f["name"]) or (f["name"] == OHOS[0] and f"<!-- harmonyos {f['want']} -->" not in old["body"])]
     if old and not old["isDraft"] and not todo and (not new_notes or (m and m.group(1) == new_notes)):
         print(f"{tag} is up to date (HarmonyOS {over})"); return
     with tempfile.TemporaryDirectory() as d:
