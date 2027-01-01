@@ -6,7 +6,7 @@
 
 We maintain this public repository on the Rekonos team. It contains a small offline calculator, synthetic data and a handover exercise. The product implementation is private. You can try both exercises without a Rekonos account.
 
-**From the blog** · [How heuristic learning changes AI workers and business ontologies at Rekonos](blog/heuristic-learning.md)
+**From the blog** · [How heuristic learning changes AI workers and business ontologies at Rekonos](blog/heuristic-learning.md) · 11 chapters with a pilot plan and worked cost examples
 
 ## Download
 
