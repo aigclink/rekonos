@@ -6,6 +6,8 @@
 
 We maintain this public repository on the Rekonos team. It contains a small offline calculator, synthetic data and a handover exercise. The product implementation is private. You can try both exercises without a Rekonos account.
 
+**From the blog** · [You taught the AI once. Does the next person have to teach it again?](blog/heuristic-learning.md)
+
 ## Download
 
 | System | Installer |
