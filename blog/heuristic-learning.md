@@ -30,6 +30,10 @@ Consider a fictional repair job. On Friday afternoon, an engineer posts a short 
 
 A colleague who knows the account steps in. “Hold on. The line is running again, but the customer hasn’t signed the acceptance form.”
 
+![An engineer checks the machine. The repair box is ticked, while customer acceptance is still blank.](assets/heuristic-learning/work-order.webp)
+
+*Figure 1. Illustration of a repair ticket. A test run confirms that the machine works. Acceptance and billing each need their own evidence.*
+
 Correcting the report fixes Friday’s problem. Next week a different machine could fail, and someone else would have to catch the same mistake. An experienced colleague might make two lasting changes. Add “check for customer sign-off” to the handover checklist. Then ask the owner of the work order system to record the repair date and the acceptance date separately.
 
 The checklist changes what the next person does. The two dates let everyone describe progress accurately. At Rekonos, we work on both kinds of improvement.
@@ -96,6 +100,10 @@ That edit can have three different lives. In the current conversation, it fixes 
 A new rule that labels every date tentative would pass the original example and create extra work everywhere else. This is why we separate the cases that prompted a change from the cases that test it.
 
 When an AI worker in Rekonos has enough evaluation tasks, we can run the same cases with its current method and a proposed change. We compare the two outputs case by case. Which mistakes disappeared? Which previously correct answers got worse? We also check whether the worker actually used the new check. A slightly higher score tells us little about a check that never ran.
+
+![A mistaken deadline leads to a proposed check, paired tests, an adoption decision and observation on new work.](assets/heuristic-learning/en/learning.png)
+
+*Figure 2. Try a counterexample too. Does the new check still preserve a firm deadline?*
 
 ### What actually changed between yesterday and today?
 
@@ -193,6 +201,10 @@ In a test of the current behavior, the same person assigned work to the same AI 
 
 The reminder applied only to that person’s work with that AI worker. It appeared in the worker’s record of recent improvements only after a later check confirmed a successful result. That tells us the reminder was in place when a verification succeeded. To establish whether it reduces errors over time, we still need to measure subsequent deliveries.
 
+![Only a checked result with the expected change missing counts toward a reminder. An inaccessible file stays unverified.](assets/heuristic-learning/en/verification.png)
+
+*Figure 3. In the controlled test, two misses within 30 days triggered a reminder for that user and worker.*
+
 Think back to the repair ticket. Drafting the closing notice, sending it and receiving a signed acceptance form are three separate events. A system that can verify only the first should leave the other two open.
 
 ### What qualifies as a check?
@@ -238,6 +250,10 @@ After three consecutive runs where the image was judged unnecessary and went unu
 Two limits matter. Human approvals, review steps and final delivery stay in place. If a job fails or comes back for revision after a step is skipped, the workflow restores the step. The failure alone cannot establish causation. Restoring the step limits exposure while the team investigates.
 
 This test supplied controlled judgments about what was needed and used. It checked when the workflow changes and when it recovers. How reliably an AI can tell whether an illustration helped a real editor is a separate evaluation.
+
+![Three consecutive predictions of no need are confirmed by unused images. A fourth such prediction allows a skip. Failure or revision restores the step.](assets/heuristic-learning/en/workflow.png)
+
+*Figure 4. The test used simulated judgments. Using an image on any run resets the count.*
 
 ### The danger of judging a contribution by what is visible
 
@@ -333,6 +349,10 @@ A business ontology gives people and software a shared definition of the things 
 
 Consider an order for 100 units. The warehouse received 80. Quality control cleared 75 and held five for another inspection. Procurement asks how many are missing. The answer is 20. Production asks how many it can use. Under this example’s release policy, the answer is 75. Finance asks how much it can pay. That requires the contract terms and unit price.
 
+![Of 100 units, 75 cleared inspection, 5 await reinspection and 20 have yet to arrive. The first two groups make up the 80 received.](assets/heuristic-learning/en/order.png)
+
+*Figure 5. In this example the warehouse received 80 units, including five on hold. Production can use 75 today.*
+
 Where do these distinctions come from? In Rekonos, several kinds of evidence can bring a gap to someone’s attention.
 
 - Repeated searches with no match. The platform can surface terms that keep coming up without a match in business records. The owner can determine whether the term is a nickname, a missing document or something the company has never recorded.
@@ -385,6 +405,10 @@ Some changes suit a limited trial. When someone searches for “eastern service,
 
 Sharing a method also requires removing content that does not belong to it. A supplier manager’s private phone number, a special discount and a one-off waiver should stay out of a shared lookup routine. The transferable parts are the fields to check, the sequence and the person responsible for exceptions. Each run still uses records the current user is entitled to read.
 
+![One status becomes two records. The engineer has a test log. Customer service still needs a signed form.](assets/heuristic-learning/en/ontology.png)
+
+*Figure 6. Returning to the fictional repair ticket, the revised fields show customer service which calls still need to be made.*
+
 Rekonos supports draft business entities, published versions and change history. Teams can review AI-drafted entities before use and restore earlier definitions when appropriate. Restoring definitions and repairing data are separate jobs. If a faulty relationship distorted three reports last month, find and recompute those reports and notify their readers.
 
 ### The ontology needs acceptance tests too
@@ -429,6 +453,10 @@ The forty paired results break down as follows.
 - Both versions fail three cases. They may require better speaker identification or source material.
 
 The original method passes 30 of 40, or 75%. The new method passes 35, or 87.5%. The net gain is five reports, a rise of 12.5 percentage points. Reporting only the seven fixes would omit the two new errors.
+
+![Across 40 paired cases, 28 still pass, 7 improve, 2 regress and 3 still fail. The pass rate rises from 75% to 87.5%.](assets/heuristic-learning/en/paired.png)
+
+*Figure 7. Illustrative data. Five more sets of minutes pass overall. The two new failures still deserve review.*
 
 Those numbers alone cannot settle a rollout. Suppose one regression changes “budget approval deferred” to “budget approved.” Its cost could outweigh the benefit of all seven fixes. A manager may limit initial use to discussion notes and keep approvals and payments on the original process until that failure is resolved.
 
@@ -480,6 +508,10 @@ We use three questions to guide that evaluation.
 
 Consider a hypothetical cost comparison. Two teams each deliver 100 accepted reports. The old workflow costs ¥600 in model and tool charges and ¥400 in review and rework, or ¥10 per accepted report. With the new workflow, usage charges fall to ¥300, review and rework rise to ¥600, and maintenance adds ¥200. Each accepted report now costs ¥11. Looking at usage charges alone would reverse the conclusion.
 
+![For 100 accepted reports, usage charges fall from ¥600 to ¥300. Review, rework and maintenance bring unit cost from ¥10 to ¥11.](assets/heuristic-learning/en/cost.png)
+
+*Figure 8. Hypothetical costs. A ¥300 saving on usage is outweighed by ¥400 in extra review, rework and upkeep. Each accepted report costs ¥1 more.*
+
 ### Count assignments and attempts separately
 
 A manager requests a supplier analysis on Monday, due Wednesday. The AI delivers a draft on Tuesday morning. Procurement adds three suppliers. A second attempt that afternoon double-counts one of them. A correction passes review on Wednesday. The manager received one accepted analysis. The system recorded three attempts.
@@ -529,6 +561,10 @@ Our three tests on quotes, budgets and customer counts used simulated data. The 
 Ask one person for the last deliverable that needed rework. Ask another for the original request. Put them side by side and ask, “If somebody else did this tomorrow, where would the same mistake most likely recur?” That question often yields more than a list of a hundred jobs AI might perform.
 
 Here is a four-week pilot for a fictional property services company. The weeks describe an order of inquiry. Four weeks may yield too few examples. For infrequent work, extend the period and keep the same checks.
+
+![Observe the workflow, split repair from acceptance, test exceptions and hand the list to a new supervisor.](assets/heuristic-learning/en/pilot.png)
+
+*Figure 9. A fictional pilot. The handover reveals which decisions the list supports and which still need the original operator’s help.*
 
 ### Week one, observe the existing workflow
 
